@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partners — S.V. Hysteresis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #c0392b;
+    --red-light: #e74c3c;
+    --cream: #f5f0eb;
+    --cream-dark: #ede8e2;
+    --dark: #1a1a1a;
+    --mid: #ffffff;
+    --grey: #888;
+    --border: rgba(0,0,0,0.09);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(245,240,235,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { display: flex; flex-direction: column; line-height: 1; text-decoration: none; z-index: 201; }
+  .logo-top { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 4px; color: var(--dark); }
+  .logo-sub { font-size: 9px; letter-spacing: 3px; color: var(--red); text-transform: uppercase; font-weight: 500; margin-top: 2px; }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a { text-decoration: none; color: rgba(26,26,26,0.55); font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 500; transition: color 0.3s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--red); transition: width 0.3s; }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--dark); }
+  .nav-links a.active::after { width: 100%; }
+  .nav-cta { padding: 10px 24px !important; background: var(--red); color: white !important; border-radius: 2px; font-size: 11px !important; letter-spacing: 2px !important; text-transform: uppercase; }
+  .nav-cta:hover { background: var(--red-light) !important; }
+  .nav-cta::after { display: none !important; }
+
+
+  .nav-toggle {
+    display: none; flex-direction: column; justify-content: center; gap: 5px;
+    width: 36px; height: 36px; cursor: pointer; background: none; border: none; padding: 4px; z-index: 201;
+  }
+  .nav-toggle span { display: block; height: 1.5px; width: 100%; background: var(--dark); border-radius: 1px; transition: transform 0.32s, opacity 0.2s; }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+
+  .nav-mobile {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(245,240,235,0.99); backdrop-filter: blur(16px);
+    z-index: 199; list-style: none;
+    display: flex; flex-direction: column;
+    padding-top: 70px;
+    transform: translateY(-110%); visibility: hidden;
+    transition: transform 0.42s cubic-bezier(0.4,0,0.2,1);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-mobile.open { transform: translateY(0); visibility: visible; }
+  .nav-mobile li { border-bottom: 1px solid var(--border); }
+  .nav-mobile li:last-child { border-bottom: none; }
+  .nav-mobile li a { display: block; padding: 18px 24px; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 500; color: rgba(26,26,26,0.65); text-decoration: none; text-align: center; transition: color 0.2s, background 0.2s; }
+  .nav-mobile li a:hover { color: var(--dark); background: rgba(0,0,0,0.025); }
+  .nav-mobile li.nav-mobile-cta { background: var(--red); }
+  .nav-mobile li.nav-mobile-cta a { color: white; }
+  .nav-mobile li.nav-mobile-cta a:hover { background: var(--red-light); }
+
+  
+  .page-hero {
+    padding: 160px 48px 100px;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .page-hero::before {
+    content: 'PARTNERS';
+    position: absolute; right: -10px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 220px; color: rgba(0,0,0,0.03);
+    letter-spacing: 8px; line-height: 1; pointer-events: none; white-space: nowrap;
+  }
+  .hero-accent-line {
+    position: absolute; top: 0; left: 320px;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(192,57,43,0.25) 40%, transparent);
+  }
+  .page-hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: end; position: relative; z-index: 1;
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--red); font-weight: 500; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::before { content: ''; width: 32px; height: 1px; background: var(--red); }
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.92; letter-spacing: 2px; color: var(--dark);
+  }
+  .page-title em {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic; color: var(--red);
+    font-size: 0.7em; display: block; letter-spacing: 1px;
+  }
+  .page-hero-desc {
+    font-size: 16px; color: rgba(26,26,26,0.55);
+    font-weight: 300; line-height: 1.75; margin-bottom: 36px;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center;
+    padding: 16px 36px; background: var(--red); color: white;
+    text-decoration: none; font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; font-weight: 500; border-radius: 2px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+    margin-right: 16px; margin-bottom: 8px;
+  }
+  .btn-primary::before { content: ''; position: absolute; inset: 0; background: var(--red-light); transform: translateX(-100%); transition: transform 0.3s; }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-ghost {
+    display: inline-flex; padding: 16px 36px;
+    border: 1px solid rgba(26,26,26,0.2); color: var(--dark);
+    text-decoration: none; font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; font-weight: 500; border-radius: 2px; transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--dark); background: rgba(26,26,26,0.04); }
+
+
+  .stats {
+    background: var(--mid);
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item { padding: 48px 40px; border-right: 1px solid var(--border); transition: background 0.3s; }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(0,0,0,0.02); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: var(--dark); line-height: 1; }
+  .stat-num sup { font-size: 20px; color: var(--red); }
+  .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin-top: 8px; }
+
+
+  .partners-section { padding: 100px 48px; background: var(--cream); }
+  .partners-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 64px; padding-bottom: 32px; border-bottom: 1px solid var(--border);
+  }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; color: var(--dark); }
+  .section-title em { color: var(--red); font-style: italic; }
+  .partner-count { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); }
+
+  .partner-row {
+    display: grid; grid-template-columns: 280px 1fr;
+    border: 1px solid var(--border); margin-bottom: 2px;
+    background: var(--mid); transition: background 0.3s, box-shadow 0.3s; overflow: hidden;
+  }
+  .partner-row:hover { background: #faf7f4; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .partner-visual {
+    display: flex; align-items: center; justify-content: center;
+    padding: 48px 40px; border-right: 1px solid var(--border);
+    background: var(--cream-dark); position: relative; min-height: 180px;
+  }
+  .partner-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(192,57,43,0.05), transparent 70%);
+  }
+  .partner-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px; letter-spacing: 3px;
+    color: var(--dark); text-align: center; line-height: 1.2; position: relative; z-index: 1;
+  }
+  .partner-body { padding: 48px 56px; display: flex; flex-direction: column; justify-content: center; }
+  .partner-tag {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); font-weight: 500; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .partner-tag::before { content: ''; width: 20px; height: 1px; background: var(--red); }
+  .partner-name { font-family: 'Bebas Neue', sans-serif; font-size: 44px; letter-spacing: 2px; color: var(--dark); line-height: 1; margin-bottom: 6px; }
+  .partner-tagline { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); margin-bottom: 20px; }
+  .partner-desc { font-size: 14px; line-height: 1.8; color: rgba(26,26,26,0.55); font-weight: 300; margin-bottom: 24px; max-width: 580px; }
+  .partner-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .partner-link { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(26,26,26,0.4); text-decoration: none; transition: color 0.25s; }
+  .partner-link:hover { color: var(--dark); }
+  .partner-link-primary { color: var(--dark); border-bottom: 1px solid rgba(26,26,26,0.2); padding-bottom: 2px; transition: border-color 0.25s, color 0.25s; }
+  .partner-link-primary:hover { border-color: var(--red); color: var(--red); }
+  .link-sep { color: rgba(0,0,0,0.15); }
+
+
+  .become-partner {
+    background: var(--mid);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .bp-left { padding: 100px 72px 100px 48px; border-right: 1px solid var(--border); }
+  .bp-right { padding: 100px 48px 100px 72px; }
+  .bp-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(52px, 6vw, 80px); line-height: 0.92; letter-spacing: 2px; color: var(--dark); margin-bottom: 28px; }
+  .bp-title em { font-family: 'DM Serif Display', serif; font-style: italic; color: var(--red); font-size: 0.75em; display: block; }
+  .bp-desc { font-size: 15px; line-height: 1.75; color: rgba(26,26,26,0.55); font-weight: 300; margin-bottom: 40px; max-width: 440px; }
+  .perk { padding: 28px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 44px 1fr; gap: 20px; align-items: start; }
+  .perk:first-child { border-top: 1px solid var(--border); }
+  .perk-num { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: rgba(192,57,43,0.35); line-height: 1; padding-top: 2px; }
+  .perk h4 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--dark); font-weight: 500; margin-bottom: 6px; }
+  .perk p { font-size: 13px; color: rgba(26,26,26,0.5); font-weight: 300; line-height: 1.65; }
+
+
+  .cta-strip {
+    background: var(--red); padding: 80px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 40px; overflow: hidden; position: relative;
+  }
+  .cta-strip::before {
+    content: 'HYSTERESIS'; position: absolute; right: -40px; top: 50%;
+    transform: translateY(-50%); font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px; color: rgba(255,255,255,0.08);
+    letter-spacing: 8px; line-height: 1; pointer-events: none; white-space: nowrap;
+  }
+  .cta-strip-text { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 4vw, 48px); line-height: 1.15; color: white; max-width: 600px; position: relative; z-index: 1; }
+  .cta-strip-text em { font-style: italic; }
+  .btn-white {
+    padding: 18px 44px; background: white; color: var(--red);
+    text-decoration: none; font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; font-weight: 600; border-radius: 2px;
+    white-space: nowrap; transition: all 0.3s; flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .btn-white:hover { background: var(--cream); }
+
+  footer { background: var(--cream-dark); padding: 72px 48px 40px; border-top: 1px solid var(--border); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 56px; border-bottom: 1px solid var(--border); }
+  .footer-brand p { font-size: 13px; color: var(--grey); line-height: 1.7; margin-top: 16px; font-weight: 300; }
+  .footer-col h4 { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul a { color: rgba(26,26,26,0.55); text-decoration: none; font-size: 13px; font-weight: 300; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--dark); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; flex-wrap: wrap; gap: 8px; }
+  .footer-bottom p { font-size: 12px; color: rgba(26,26,26,0.3); }
+
+ 
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    nav { padding: 18px 32px; }
+    .nav-links { gap: 20px; }
+
+    .page-hero { padding: 140px 32px 80px; }
+    .page-hero::before { font-size: 140px; }
+    .hero-accent-line { left: 200px; }
+    .page-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { padding: 36px 28px; }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3) { border-top: 1px solid var(--border); }
+
+    .partners-section { padding: 72px 32px; }
+    .partner-row { grid-template-columns: 200px 1fr; }
+    .partner-body { padding: 36px 32px; }
+    .partner-name { font-size: 36px; }
+
+    .become-partner { grid-template-columns: 1fr; }
+    .bp-left { padding: 72px 32px 48px; border-right: none; border-bottom: 1px solid var(--border); }
+    .bp-right { padding: 48px 32px 72px; }
+
+    .cta-strip { padding: 64px 32px; }
+
+    footer { padding: 56px 32px 32px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+  }
+
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+
+    .page-hero { padding: 116px 20px 60px; }
+    .page-hero::before { font-size: 72px; }
+    .hero-accent-line { display: none; }
+    .page-hero-inner { grid-template-columns: 1fr; gap: 24px; }
+    .page-title { font-size: clamp(56px, 14vw, 80px); }
+    .page-hero-desc { font-size: 15px; }
+
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { padding: 28px 20px; }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3) { border-top: 1px solid var(--border); }
+    .stat-num { font-size: 40px; }
+
+    .partners-section { padding: 56px 20px; }
+    .partners-header { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 40px; }
+    .partner-row { grid-template-columns: 1fr; }
+    .partner-visual { border-right: none; border-bottom: 1px solid var(--border); padding: 32px 24px; min-height: 140px; }
+    .partner-body { padding: 28px 24px; }
+    .partner-name { font-size: 32px; }
+    .partner-desc { font-size: 13px; }
+
+    .become-partner { grid-template-columns: 1fr; }
+    .bp-left { padding: 56px 20px 40px; border-right: none; border-bottom: 1px solid var(--border); }
+    .bp-right { padding: 40px 20px 56px; }
+    .bp-desc { font-size: 14px; }
+
+    .cta-strip { flex-direction: column; align-items: flex-start; padding: 56px 20px; }
+    .cta-strip::before { font-size: 72px; right: -16px; }
+
+    footer { padding: 48px 20px 32px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; padding-bottom: 40px; }
+
+    .btn-primary { margin-right: 0; margin-bottom: 12px; }
+    .btn-primary, .btn-ghost, .btn-white { padding: 14px 28px; font-size: 10px; letter-spacing: 2px; }
+  }
+
+
+  @media (max-width: 480px) {
+    .page-title { font-size: clamp(48px, 16vw, 68px); }
+
+    .stats { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:nth-child(3) { border-top: none; }
+    .stat-item:last-child { border-bottom: none; }
+    .stat-num { font-size: 44px; }
+
+    .partner-name { font-size: 28px; }
+
+    .btn-primary, .btn-ghost { display: flex; width: 100%; justify-content: center; margin-right: 0; margin-bottom: 12px; }
+    .btn-white { width: 100%; text-align: center; justify-content: center; }
+
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-top">HYSTERESIS</span>
+    <span class="logo-sub">S.V. &nbsp;·&nbsp; Rotterdam</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Contact</a></li>
+    <li><a href="#" class="active">Partners</a></li>
+    <li><a href="#">Agenda</a></li>
+    <li><a href="#">Activiteiten</a></li>
+    <li><a href="#">Over ons</a></li>
+    <li><a href="#" class="nav-cta">Word lid</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<ul class="nav-mobile" id="navMobile" aria-hidden="true">
+  <li><a href="#">Contact</a></li>
+  <li><a href="#" class="active">Partners</a></li>
+  <li><a href="#">Agenda</a></li>
+  <li><a href="#">Activiteiten</a></li>
+  <li><a href="#">Over ons</a></li>
+  <li class="nav-mobile-cta"><a href="#">Word lid</a></li>
+</ul>
+
+<section class="page-hero">
+  <div class="hero-accent-line"></div>
+  <div class="page-hero-inner">
+    <div>
+      <div class="section-label">Samenwerken</div>
+      <h1 class="page-title">Onze<br><em>Partners</em></h1>
+    </div>
+    <div>
+      <p class="page-hero-desc">
+        Hysteresis verbindt Werktuigbouwkunde studenten met toonaangevende bedrijven uit de industrie. Via excursies, lunchlezingen en borrels brengen onze partners studenten dichter bij de arbeidsmarkt.
+      </p>
+      <a href="mailto:voorzitter@hysteresis.nl" class="btn-primary"><span>Wordt partner</span></a>
+      <a href="#partners" class="btn-ghost">Bekijk partners</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat-item"><div class="stat-num">80<sup>+</sup></div><div class="stat-label">Nieuwe leden per jaar</div></div>
+  <div class="stat-item"><div class="stat-num">400<sup>+</sup></div><div class="stat-label">Actieve leden</div></div>
+  <div class="stat-item"><div class="stat-num">30<sup>+</sup></div><div class="stat-label">Activiteiten per jaar</div></div>
+  <div class="stat-item"><div class="stat-num">27<sup>jr</sup></div><div class="stat-label">Jaar actief</div></div>
+</section>
+
+<section class="partners-section" id="partners">
+  <div class="partners-header">
+    <div>
+      <div class="section-label">Huidige partners</div>
+      <h2 class="section-title">Bedrijven die investeren<br>in <em>talent</em></h2>
+    </div>
+    <span class="partner-count">01 partner</span>
+  </div>
+
+  <div class="partner-row reveal">
+    <div class="partner-visual">
+      <div class="partner-logo-text">ELDIKIT<br>ADVISORS</div>
+    </div>
+    <div class="partner-body">
+      <div class="partner-tag">Advies &amp; Consultancy</div>
+      <div class="partner-name">Eldikit Advisors</div>
+      <div class="partner-tagline">Strategisch advies voor de industrie</div>
+      <p class="partner-desc">Eldikit Advisors is een adviesbureau dat bedrijven en professionals in de technische sector ondersteunt bij vraagstukken op het gebied van strategie, bedrijfsvoering en persoonlijke ontwikkeling. Met een netwerk in de industrie bieden zij studenten waardevolle inzichten en kansen voor de toekomst.</p>
+      <div class="partner-links">
+        <a href="https://elitad.group/" class="partner-link partner-link-primary" target="_blank">eldikiadvisors.nl →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="become-partner">
+  <div class="bp-left">
+    <div class="section-label">Samenwerken</div>
+    <h2 class="bp-title">Jouw bedrijf<br>als <em>partner</em></h2>
+    <p class="bp-desc">Is een partnerschap met Hysteresis een positieve toevoeging voor uw bedrijf? We organiseren excursies, lunchlezingen en borrels om studenten te informeren over uw vakgebied en de arbeidsmarkt.</p>
+    <a href="mailto:voorzitter@hysteresis.nl" class="btn-primary"><span>Neem contact op</span></a>
+    <a href="#" class="btn-ghost">Meer informatie</a>
+  </div>
+  <div class="bp-right">
+    <div class="perk">
+      <div class="perk-num">01</div>
+      <div>
+        <h4>Naamsbekendheid</h4>
+        <p>Directe zichtbaarheid bij onze leden en de opleiding Werktuigbouwkunde aan de Hogeschool Rotterdam.</p>
+      </div>
+    </div>
+    <div class="perk">
+      <div class="perk-num">02</div>
+      <div>
+        <h4>Toegang tot talent</h4>
+        <p>Korte verbinding tot gemotiveerde stagiaires en afstudeerstudenten klaar voor de praktijk.</p>
+      </div>
+    </div>
+    <div class="perk">
+      <div class="perk-num">03</div>
+      <div>
+        <h4>80–100 nieuwe leden per jaar</h4>
+        <p>Jaarlijks instromen van verse, getalenteerde Werktuigbouwkunde studenten binnen uw bereik.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-strip">
+  <div class="cta-strip-text">Klaar om deel uit te maken van<br><em>iets bijzonders?</em></div>
+  <a href="#" class="btn-white">Word nu lid</a>
+</section>
+
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand footer-col">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:var(--dark);">HYSTERESIS</div>
+      <div style="font-size:9px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-top:4px;">S.V. &nbsp;·&nbsp; Rotterdam</div>
+      <p>De studievereniging voor Werktuigbouwkunde studenten aan de Hogeschool Rotterdam.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Over ons</a></li>
+        <li><a href="#">Activiteiten</a></li>
+        <li><a href="#">Agenda</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Meedoen</h4>
+      <ul>
+        <li><a href="#">Word lid</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">Bestuur</a></li>
+        <li><a href="#">Commissies</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@hysteresis.nl">info@hysteresis.nl</a></li>
+        <li><a href="https://www.instagram.com/svhysteresis/">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/company/studievereniging-hysteresis/">LinkedIn</a></li>
+        <li><a href="https://facebook.com/HRSVHysteresis/">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ELDIKIT-advisors B.V. Alle rechten voorbehouden.</p>
+    <p>Gemaakt met ♥ in Rotterdam</p>
+  </div>
+</footer>
+
+<script>
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const toggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('navMobile');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.classList.toggle('open');
+    mobileMenu.classList.toggle('open', isOpen);
+    toggle.setAttribute('aria-expanded', isOpen);
+    mobileMenu.setAttribute('aria-hidden', !isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      toggle.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+      toggle.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+</body>
+</html>

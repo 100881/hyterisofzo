@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activiteiten Geschiedenis — S.V. Hysteresis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #c0392b;
+    --red-light: #e74c3c;
+    --cream: #f5f0eb;       /* gebroken wit — hoofdachtergrond */
+    --cream-dark: #ede8e2;  /* iets donkerder gebroken wit voor cards */
+    --dark: #1a1a1a;        /* tekst kleur */
+    --mid: #ffffff;         /* card / sectie achtergrond */
+    --grey: #888;
+    --border: rgba(0,0,0,0.09);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    background: rgba(245,240,235,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.4s;
+  }
+  .logo {
+    display: flex; flex-direction: column; line-height: 1; text-decoration: none;
+  }
+  .logo-top {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 4px; color: var(--dark);
+  }
+  .logo-sub {
+    font-size: 9px; letter-spacing: 3px; color: var(--red);
+    text-transform: uppercase; font-weight: 500;
+  }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none; align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none; color: rgba(26,26,26,0.55);
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 500; transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0;
+    width: 0; height: 1px; background: var(--red); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--dark); }
+  .nav-links a.active::after { width: 100%; }
+  .nav-cta {
+    padding: 10px 24px; background: var(--red); color: white !important;
+    border-radius: 2px; font-size: 11px !important; letter-spacing: 2px !important;
+    text-transform: uppercase; transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--red-light) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* PAGE HERO */
+  .page-hero {
+    padding: 160px 48px 100px;
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .page-hero::before {
+    content: 'GESCHIEDENIS';
+    position: absolute; right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 160px; color: rgba(0,0,0,0.04);
+    letter-spacing: 6px; line-height: 1; pointer-events: none;
+  }
+  .hero-accent-line {
+    position: absolute; top: 0; left: 320px;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(192,57,43,0.25) 40%, transparent);
+  }
+  .page-hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: end; position: relative; z-index: 1;
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--red); font-weight: 500; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::before {
+    content: ''; width: 32px; height: 1px; background: var(--red);
+  }
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 100px);
+    line-height: 0.92; letter-spacing: 2px; color: var(--dark);
+  }
+  .page-title em {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic; color: var(--red);
+    font-size: 0.7em; display: block; letter-spacing: 1px;
+  }
+  .page-hero-desc {
+    font-size: 16px; color: rgba(26,26,26,0.55);
+    font-weight: 300; line-height: 1.75;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    background: var(--mid);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .filter-btn {
+    padding: 20px 28px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--grey);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover { color: var(--dark); }
+  .filter-btn.active { color: var(--dark); border-bottom-color: var(--red); }
+
+  /* TIMELINE */
+  .timeline-section {
+    padding: 100px 48px;
+    position: relative;
+    background: var(--cream);
+  }
+
+  /* Vertical line */
+  .timeline-section::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    left: calc(48px + 140px);
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.1) 5%, rgba(0,0,0,0.1) 95%, transparent);
+  }
+
+  .timeline-year-group {
+    margin-bottom: 80px;
+  }
+
+  .year-marker {
+    display: flex;
+    align-items: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .year-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(0,0,0,0.06);
+    letter-spacing: 4px;
+    line-height: 1;
+    width: 140px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 40px;
+    position: relative;
+    z-index: 1;
+  }
+  .year-dot {
+    width: 12px; height: 12px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-left: -6px;
+    z-index: 2;
+    position: relative;
+    box-shadow: 0 0 0 4px rgba(192,57,43,0.18);
+  }
+  .year-line-label {
+    margin-left: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--dark);
+    opacity: 0.25;
+  }
+
+  /* EVENT CARD */
+  .event-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0;
+    margin-bottom: 2px;
+    position: relative;
+  }
+
+  .event-date-col {
+    padding: 40px 40px 40px 0;
+    text-align: right;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .event-date-col::after {
+    content: '';
+    position: absolute;
+    right: -5px; top: 50%;
+    transform: translateY(-50%);
+    width: 10px; height: 10px;
+    border: 1px solid rgba(192,57,43,0.45);
+    border-radius: 50%;
+    background: var(--cream);
+  }
+  .event-date {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .event-card {
+    margin-left: 48px;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  .event-card:hover {
+    background: #faf7f4;
+    border-color: rgba(0,0,0,0.13);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+
+  .event-card-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+  }
+  .event-card.has-images .event-card-inner {
+    grid-template-columns: 1fr 280px;
+  }
+
+  .event-content {
+    padding: 40px 48px;
+  }
+  .event-tag {
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red);
+    font-weight: 500; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .event-tag::before { content: ''; width: 16px; height: 1px; background: var(--red); }
+  .event-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 2px;
+    color: var(--dark); line-height: 1;
+    margin-bottom: 16px;
+  }
+  .event-desc {
+    font-size: 14px; line-height: 1.8;
+    color: rgba(26,26,26,0.55); font-weight: 300;
+    max-width: 640px;
+  }
+
+  .event-gallery {
+    width: 280px;
+    flex-shrink: 0;
+    border-left: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-main {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    min-height: 220px;
+  }
+  .event-card:hover .gallery-main { transform: scale(1.04); }
+  .gallery-count {
+    position: absolute;
+    bottom: 12px; right: 12px;
+    background: rgba(245,240,235,0.88);
+    backdrop-filter: blur(4px);
+    padding: 6px 12px;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--grey);
+    font-weight: 500;
+  }
+
+  /* STATS STRIP */
+  .stats {
+    background: var(--mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 48px 40px;
+    border-right: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(0,0,0,0.02); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px; color: var(--dark); line-height: 1;
+  }
+  .stat-num sup { font-size: 20px; color: var(--red); }
+  .stat-label {
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--grey); margin-top: 8px;
+  }
+
+  /* CTA STRIP */
+  .cta-strip {
+    background: var(--red); padding: 80px 48px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    overflow: hidden; position: relative;
+  }
+  .cta-strip::before {
+    content: 'HYSTERESIS';
+    position: absolute; right: -40px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px; color: rgba(255,255,255,0.08);
+    letter-spacing: 8px; line-height: 1; pointer-events: none;
+  }
+  .cta-strip-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.15; color: white; max-width: 600px;
+  }
+  .cta-strip-text em { font-style: italic; }
+  .btn-white {
+    padding: 18px 44px; background: white; color: var(--red);
+    text-decoration: none; font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; font-weight: 600; border-radius: 2px;
+    white-space: nowrap; transition: all 0.3s; flex-shrink: 0;
+  }
+  .btn-white:hover { background: var(--cream); }
+
+  /* FOOTER */
+  footer {
+    background: #ede8e2;
+    padding: 72px 48px 40px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; padding-bottom: 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-brand p {
+    font-size: 13px; color: var(--grey);
+    line-height: 1.7; margin-top: 16px; font-weight: 300;
+  }
+  .footer-col h4 {
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--grey); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul a {
+    color: rgba(26,26,26,0.55); text-decoration: none;
+    font-size: 13px; font-weight: 300; transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--dark); }
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; padding-top: 32px;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(26,26,26,0.3); }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none; position: fixed; inset: 0;
+    background: rgba(245,240,235,0.95); z-index: 1000;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(8px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 90vw; max-height: 85vh;
+    object-fit: contain; border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+  .lightbox-close {
+    position: absolute; top: 24px; right: 32px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px;
+    color: var(--grey); cursor: pointer; letter-spacing: 2px;
+    transition: color 0.2s;
+  }
+  .lightbox-close:hover { color: var(--dark); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-top">HYSTERESIS</span>
+    <span class="logo-sub">S.V. &nbsp;·&nbsp; Rotterdam</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Partners</a></li>
+    <li><a href="#">Agenda</a></li>
+    <li><a href="#" class="active">Activiteiten Geschiedenis</a></li>
+    <li><a href="#">Over ons</a></li>
+    <li><a href="#" class="nav-cta">Word lid</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="hero-accent-line"></div>
+  <div class="page-hero-inner">
+    <div>
+      <div class="section-label">Terugblikken</div>
+      <h1 class="page-title">
+        Activiteiten<br>
+        <em>Geschiedenis</em>
+      </h1>
+    </div>
+    <div>
+      <p class="page-hero-desc">
+        Benieuwd wat Hysteresis heeft gedaan? Hieronder een chronologisch overzicht van alle activiteiten — van introductiedagen en wintersport tot kerstgala's en bedrijfsbezoeken.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterEvents(this, 'all')">Alle activiteiten</button>
+  <button class="filter-btn" onclick="filterEvents(this, 'sociaal')">Sociaal</button>
+  <button class="filter-btn" onclick="filterEvents(this, 'sport')">Sport & Avontuur</button>
+  <button class="filter-btn" onclick="filterEvents(this, 'carriere')">Carrière</button>
+  <button class="filter-btn" onclick="filterEvents(this, 'intro')">Introductie</button>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat-item">
+    <div class="stat-num">27<sup>+</sup></div>
+    <div class="stat-label">Jaar actief</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">30<sup>+</sup></div>
+    <div class="stat-label">Activiteiten per jaar</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">400<sup>+</sup></div>
+    <div class="stat-label">Actieve leden</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">2019</div>
+    <div class="stat-label">Archief sinds</div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+
+  <!-- 2020 -->
+  <div class="timeline-year-group" data-year="2020">
+    <div class="year-marker">
+      <div class="year-label">2020</div>
+      <div class="year-dot"></div>
+      <div class="year-line-label">Schooljaar 2019–2020</div>
+    </div>
+
+    <div class="event-item reveal" data-category="sociaal">
+      <div class="event-date-col">
+        <div class="event-date">17 jul<br>2020</div>
+      </div>
+      <div class="event-card has-images">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Sociaal · Afsluiting</div>
+            <div class="event-title">Bon Chance — Tijd voor Vacance!</div>
+            <p class="event-desc">Het schooljaar zit er weer op, helaas daarbij ook het bestuurjaar. Het bestuur zegt "tot ziens en bedankt!" na een onwijs mooi en leerzaam jaar vol gerealiseerde doelen en bijzondere momenten. Een trots team kijkt terug op alles wat bereikt is.</p>
+          </div>
+          <div class="event-gallery">
+            <img class="gallery-main" src="https://hysteresis.nl/wp-content/uploads/2020/11/Groepsfoto_s-7-scaled-e1605469085676-1024x1024.jpg" alt="Afsluiting schooljaar" onclick="openLightbox(this.src)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-item reveal" data-category="sociaal">
+      <div class="event-date-col">
+        <div class="event-date">21 mei<br>2020</div>
+      </div>
+      <div class="event-card has-images">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Sociaal · Online Event</div>
+            <div class="event-title">Let's Quiz With Hysteresiz!</div>
+            <p class="event-desc">Test de kennis van jou en je teamgenoot en versla je medestudenten! Even schakelen voor het bestuur maar het is toch gelukt om een evenement te organiseren voor de leden ondanks de maatregelen. Een pubquiz om de kennis op scherp te zetten.</p>
+          </div>
+          <div class="event-gallery">
+            <img class="gallery-main" src="https://hysteresis.nl/wp-content/uploads/2020/11/pubquiz-poster-website-e1605468420705.png" alt="Pubquiz" onclick="openLightbox(this.src)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-item reveal" data-category="sociaal">
+      <div class="event-date-col">
+        <div class="event-date">19 feb<br>2020</div>
+      </div>
+      <div class="event-card has-images">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Sociaal · Borrel</div>
+            <div class="event-title">Hoe Meer Zielen, Hoe Meer Vreugd</div>
+            <p class="event-desc">Na het grote succes van het gezamenlijke kerstgalo bleef het contact warm. Samen met collega-verenigingen EPS, Stuw en HR-connected borrel gehouden bij Mad Mick's Breakaway. Een mooi begin voor nieuwe connecties met studenten van verschillende opleidingen.</p>
+          </div>
+          <div class="event-gallery">
+            <img class="gallery-main" src="https://hysteresis.nl/wp-content/uploads/elementor/thumbs/GOPR7168-scaled-oy688oasb1mjniy0pancqxtbzgiuzaqy0h7wmm56g0.jpg" alt="EAS Borrel" onclick="openLightbox(this.src)">
+            <div class="gallery-count">21 foto's</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-item reveal" data-category="sport">
+      <div class="event-date-col">
+        <div class="event-date">6–10 feb<br>2020</div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Sport & Avontuur · Wintersport</div>
+            <div class="event-title">Yesss — De Eerste Hysteresis Wintersport!</div>
+            <p class="event-desc">Samen met 25 leden en 5 docenten afgereisd naar Saalbach voor een langweekend in de bergen. Van snelheidsduels op de zwarte pistes tot liter-wedstrijden op de gele piste. Van ervaren skiërs tot totale groentjes — iedereen keerde terug met een dikke glimlach. Volgend jaar sowieso weer!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-item reveal" data-category="sport">
+      <div class="event-date-col">
+        <div class="event-date">23 jan<br>2020</div>
+      </div>
+      <div class="event-card has-images">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Sport & Avontuur · Voorbereiding</div>
+            <div class="event-title">Opwarmen in de Kou van Snowworld</div>
+            <p class="event-desc">Als voorbereiding op de eerste Hysteresis wintersport afgereisd naar Zoetermeer. Een mooie avond om te zien hoe enthousiast iedereen was. Bij sommigen moest het roest worden weggeschuurd, anderen leken het de dag ervoor nog gedaan te hebben.</p>
+          </div>
+          <div class="event-gallery">
+            <img class="gallery-main" src="https://hysteresis.nl/wp-content/uploads/2020/11/Snowworld-foto-727x768.jpg" alt="Snowworld" onclick="openLightbox(this.src)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-item reveal" data-category="carriere">
+      <div class="event-date-col">
+        <div class="event-date">10 jan<br>2020</div>
+      </div>
+      <div class="event-card has-images">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Carrière · Excursie</div>
+            <div class="event-title">Interesse in Mechatronica? Kijkje bij BPA</div>
+            <p class="event-desc">Blue Print Automation bouwt machines die pakketjes in dozen stopt binnen de voedselindustrie — van zakken patat tot dozen met ijsjes. Een rondleiding door dit bedrijf liet zien wat mechatronica in de praktijk betekent en wat je ermee kunt doen als Werktuigbouwkundige.</p>
+          </div>
+          <div class="event-gallery">
+            <img class="gallery-main" src="https://hysteresis.nl/wp-content/uploads/2020/11/BPA-excursie-poster-.png" alt="BPA Excursie" onclick="openLightbox(this.src)">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2019 -->
+  <div class="timeline-year-group" data-year="2019">
+    <div class="year-marker">
+      <div class="year-label">2019</div>
+      <div class="year-dot"></div>
+      <div class="year-line-label">Schooljaar 2019–2020</div>
+    </div>
+
+    <div class="event-item reveal" data-category="sociaal">
+      <div class="event-date-col">
+        <div class="event-date">20 dec<br>2019</div>
+      </div>
+      <div class="event-card has-images">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Sociaal · Gala</div>
+            <div class="event-title">Kerst Vier Je Samen — Gemaskerd Bal!</div>
+            <p class="event-desc">4 verenigingen, 1 idee, 1 visie, 1 doel: het beste kerstgala van Rotterdam. Samen met EPS, Stuw en HR-connected bijna 400 feestende studenten op een toplocatie. Een primeur voor Hysteresis en een enorm succes. Volgend jaar weer!</p>
+          </div>
+          <div class="event-gallery">
+            <img class="gallery-main" src="https://hysteresis.nl/wp-content/uploads/elementor/thumbs/P1060382-oxvt6e3rjbk9h69wmerg3rg76sw7m90kuso9925drw.jpg" alt="Kerstgala" onclick="openLightbox(this.src)">
+            <div class="gallery-count">14 foto's</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-item reveal" data-category="sociaal">
+      <div class="event-date-col">
+        <div class="event-date">12 dec<br>2019</div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Sociaal · Borrel</div>
+            <div class="event-title">Techniek is Soms ook Aanstootgevend…</div>
+            <p class="event-desc">Een poolcafé afgehuurd voor het formele evenement van blok 2. Studenten streden om de beste poolspeler onder het genot van een lekker biertje — het eerste rondje uiteraard voor de rekening van de vereniging.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-item reveal" data-category="intro">
+      <div class="event-date-col">
+        <div class="event-date">2 nov<br>2019</div>
+      </div>
+      <div class="event-card has-images">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Introductie · Open Dag</div>
+            <div class="event-title">Een Glimlach Zorgt voor Enthousiasme</div>
+            <p class="event-desc">Tijdens de opendagen van Hogeschool Rotterdam aanwezig om toekomstige studenten kennis te laten maken met de vereniging. We vertellen alle ins en outs en wat studenten kunnen verwachten van de activiteiten in het komende jaar.</p>
+          </div>
+          <div class="event-gallery">
+            <img class="gallery-main" src="https://hysteresis.nl/wp-content/uploads/elementor/thumbs/73176377_726849947827609_5877738653894469255_n-oxvrrsgiejha5zls6iglysjibyexo8ya4bjbzywo54.jpg" alt="Open Dag" onclick="openLightbox(this.src)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-item reveal" data-category="sport">
+      <div class="event-date-col">
+        <div class="event-date">17 okt<br>2019</div>
+      </div>
+      <div class="event-card has-images">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Sport & Avontuur · Airsoft</div>
+            <div class="event-title">Knallend de Tentamenweek Afsluiten!</div>
+            <p class="event-desc">Na een flink inspannend potje airsoften genieten van een welverdiend gratis biertje — het eerste rondje is altijd voor de vereniging. De studenten hadden het zeker verdiend na de eerste tentamenweek van het jaar.</p>
+          </div>
+          <div class="event-gallery">
+            <img class="gallery-main" src="https://hysteresis.nl/wp-content/uploads/2020/11/75200987_106911890621420_1572425775586351555_n-585x295.jpg" alt="Airsoft" onclick="openLightbox(this.src)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-item reveal" data-category="intro">
+      <div class="event-date-col">
+        <div class="event-date">29–30 aug<br>2019</div>
+      </div>
+      <div class="event-card has-images">
+        <div class="event-card-inner">
+          <div class="event-content">
+            <div class="event-tag">Introductie · Jaarstart</div>
+            <div class="event-title">Een Goed Begin is het Halve Werk!</div>
+            <p class="event-desc">Hysteresis is vanaf dag 1 aanwezig bij de studenten. De begeleiders in rode shirts namen de nieuwe studenten in blauwe shirts mee op een tocht door Rotterdam. Opdrachten uitvoeren en fotograferen voor punten — alle klassen strijden mee voor de overwinning.</p>
+          </div>
+          <div class="event-gallery">
+            <img class="gallery-main" src="https://hysteresis.nl/wp-content/uploads/2020/11/20190829_133731-1024x912.jpg" alt="Introductiedagen" onclick="openLightbox(this.src)">
+            <div class="gallery-count">6 foto's</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <div class="cta-strip-text">
+    Klaar om deel uit te maken van<br><em>iets bijzonders?</em>
+  </div>
+  <a href="#" class="btn-white">Word nu lid</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-top" style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:var(--dark);">HYSTERESIS</div>
+      <div class="logo-sub" style="font-size:9px;letter-spacing:3px;color:var(--red);text-transform:uppercase;">S.V. &nbsp;·&nbsp; Rotterdam</div>
+      <p>De studievereniging voor Werktuigbouwkunde studenten aan de Hogeschool Rotterdam.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Over ons</a></li>
+        <li><a href="#">Activiteiten</a></li>
+        <li><a href="#">Agenda</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Meedoen</h4>
+      <ul>
+        <li><a href="#">Word lid</a></li>
+        <li><a href="#">Partners</a></li>
+        <li><a href="#">Bestuur</a></li>
+        <li><a href="#">Commissies</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@hysteresis.nl">info@hysteresis.nl</a></li>
+        <li><a href="https://www.instagram.com/svhysteresis/">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/company/studievereniging-hysteresis/">LinkedIn</a></li>
+        <li><a href="https://facebook.com/HRSVHysteresis/">Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 S.V. Hysteresis — Alle rechten voorbehouden</p>
+    <p>Gemaakt met ♥ in Rotterdam</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="closeLightbox()">SLUITEN ✕</div>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  reveals.forEach(el => observer.observe(el));
+
+  function filterEvents(btn, category) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.event-item').forEach(item => {
+      if (category === 'all' || item.dataset.category === category) {
+        item.style.display = 'grid';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+    document.querySelectorAll('.timeline-year-group').forEach(group => {
+      const visibleItems = group.querySelectorAll('.event-item:not([style*="none"])');
+      group.style.display = visibleItems.length === 0 ? 'none' : 'block';
+    });
+  }
+
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
